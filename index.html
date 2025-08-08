@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Would You Rather Game</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .game {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 320px;
+  }
+  button {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button.correct {
+    background-color: #4CAF50;
+    color: white;
+  }
+  button.wrong {
+    background-color: #f44336;
+    color: white;
+  }
+  .stats {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #555;
+    min-height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h2>Would you rather...</h2>
+  <p id="question"></p>
+  <button id="option1"></button>
+  <button id="option2"></button>
+  <div id="stats" class="stats"></div>
+</div>
+
+<script>
+  const questions = [
+    { q: "Be able to fly or be invisible?", correct: 0, options: ["Fly", "Invisible"], stats: [55, 45] },
+    { q: "Live on the beach or in the mountains?", correct: 0, options: ["Beach", "Mountains"], stats: [60, 40] },
+    { q: "Have super strength or super speed?", correct: 1, options: ["Strength", "Speed"], stats: [35, 65] },
+    { q: "Never use social media again or never watch TV again?", correct: 0, options: ["No social media", "No TV"], stats: [70, 30] },
+    { q: "Travel to the past or the future?", correct: 1, options: ["Past", "Future"], stats: [45, 55] },
+    { q: "Eat only pizza forever or only burgers forever?", correct: 0, options: ["Pizza", "Burgers"], stats: [52, 48] },
+    { q: "Be famous for your talent or for your looks?", correct: 0, options: ["Talent", "Looks"], stats: [63, 37] },
+    { q: "Read minds or teleport anywhere instantly?", correct: 1, options: ["Read minds", "Teleport"], stats: [40, 60] },
+    { q: "Speak every language or play every instrument?", correct: 0, options: ["Every language", "Every instrument"], stats: [58, 42] },
+    { q: "Live without music or without movies?", correct: 0, options: ["No music", "No movies"], stats: [54, 46] }
+    // Add more questions here if you want
+  ];
+
+  let currentQuestion = 0;
+  const questionEl = document.getElementById('question');
+  const option1Btn = document.getElementById('option1');
+  const option2Btn = document.getElementById('option2');
+  const statsEl = document.getElementById('stats');
+
+  function loadQuestion() {
+    const qData = questions[currentQuestion];
+    questionEl.textContent = qData.q;
+    option1Btn.textContent = qData.options[0];
+    option2Btn.textContent = qData.options[1];
+    statsEl.textContent = '';
+    option1Btn.className = '';
+    option2Btn.className = '';
+    option1Btn.disabled = false;
+    option2Btn.disabled = false;
+  }
+
+  function checkAnswer(choice) {
+    const qData = questions[currentQuestion];
+    option1Btn.disabled = true;
+    option2Btn.disabled = true;
+
+    if (choice === qData.correct) {
+      (choice === 0 ? option1Btn : option2Btn).classList.add('correct');
+    } else {
+      (choice === 0 ? option1Btn : option2Btn).classList.add('wrong');
+      (qData.correct === 0 ? option1Btn : option2Btn).classList.add('correct');
+    }
+
+    statsEl.textContent = `${qData.options[0]}: ${qData.stats[0]}% | ${qData.options[1]}: ${qData.stats[1]}%`;
+
+    setTimeout(() => {
+      currentQuestion = (currentQuestion + 1) % questions.length;
+      loadQuestion();
+    }, 2000);
+  }
+
+  option1Btn.addEventListener('click', () => checkAnswer(0));
+  option2Btn.addEventListener('click', () => checkAnswer(1));
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
